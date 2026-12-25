@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>A Christmas present for you, Lovelove ko</title>
+    <meta
+      name="claude:search"
+      content="A snowy white Christmas greeting page with falling snow and a wrapped present. Tap the gift to lift its lid and read the Christmas letter inside. An interactive holiday card."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Merry Christmas, My Aurora</h1>
+    <p class="hint">I wrapped my letter for you. Tap to open it.</p>
+
+    <button id="gift" aria-label="Open the present">
+      <span class="base"></span>
+      <span class="lid"><span class="bow"></span><span class="bow"></span></span>
+    </button>
+
+    <article id="letter" tabindex="-1">
+      <h2>My Aurora,</h2>
+      <p>
+        Merry Christmas, Love! I couldn't write you a letter on time, and since we can't see each other this Christmas, 
+        I came up with another way to make it happen. Since I'm good at this, I decided to write you a Christmas letter 
+        through a website I made just for you.
+      </p>
+      <p>
+       I don't have much to say in this letter. I just want you to know that you're an unexpected gift to me this Christmas, 
+       yes, you yourself. You make ordinary days feel like holidays. Your smile is my favorite light, and you know that, love.
+      </p>
+      <p>
+       I always say that you're a star because you truly are. I hope that in the coming year, you never lose your spark. Continue 
+       shining, bebe. I believe in you.
+      </p>
+      <p>
+         I hope you continue to shine as brightly as you always do. Never let the world dim your light, love. Keep chasing your 
+         dreams, discovering new things, and becoming the person you aspire to be. Even on days when you don't see your own sparkle, 
+         I hope you remember that there's someone who will always believe in you. I'll always be cheering for you, celebrating your 
+         little victories, and reminding you how wonderful your light is. You're my favorite star, love, so keep shining. 
+      </p>
+      <p class="sign">All my love,<br />Nikko</p>
+    </article>
+
+    <button id="close">Wrap it again</button>
+
+    <footer>© 2026 by Nikko. Merry Christmas, Bebi.</footer>
+
+    <script>
+      const C = ["#ff4d6d", "#ff8fab", "#ffc2d1", "#c9184a", "#7ea6e0"];
+      let s =
+        '<circle cx="320" cy="90" r="38" fill="#ffd76a"/><circle cx="337" cy="80" r="34" fill="#fff"/>';
+      for (let i = 0; i < 90; i++)
+        s += `<circle cx="${Math.random() * 400}" cy="${Math.random() * 500}" r="${Math.random() * 1.4 + 0.3}" fill="${i % 4 ? "#b9cdf0" : C[i % 5]}"/>`;
+      s += '<path d="M0 610Q110 550 230 610T400 590V700H0Z" fill="#cddcf5"/>';
+
+      [
+        [35, 640, 1.3],
+        [95, 625, 0.8],
+        [300, 630, 0.9],
+        [365, 650, 1.4],
+        [160, 615, 0.5],
+        [245, 618, 0.55],
+      ].forEach(([x, y, k], n) => {
+        s += `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-150L32-95H16L46-50H26L58 0H-58L-26-50H-46L-16-95H-32Z" fill="#0f5c43"/>`;
+        [
+          [0, -125],
+          [-12, -100],
+          [14, -80],
+          [-22, -58],
+          [6, -48],
+          [30, -22],
+          [-34, -16],
+          [-4, -18],
+        ].forEach(
+          ([a, c], i) =>
+            (s += `<circle cx="${a}" cy="${c}" r="4" fill="${C[(i + n) % 5]}"/>`),
+        );
+        s += '<circle cy="-153" r="6" fill="#ff4d6d"/></g>';
+      });
+      s += '<path d="M0 660Q100 620 210 660T400 645V700H0Z" fill="#fff"/>';
+
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        `<svg aria-hidden="true" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:linear-gradient(#fff 25%,#f1f6ff 70%,#dbe7fa)">${s}</svg>`,
+      );
+
+      for (let i = 0; i < 180; i++) {
+        const f = document.createElement("i"),
+          s = 2 + Math.random() * 4;
+        f.className = "flake";
+        f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${0.25 + Math.random() * 0.6};animation-duration:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s`;
+        f.textContent = "♥\uFE0E";
+        f.style.color = C[i % 5];
+        f.style.background = "none";
+        f.style.width = f.style.height = "auto";
+        f.style.fontSize = s * 4 + "px";
+        // two of every three are white snow, the rest stay hearts
+        if (i % 3) {
+          f.textContent = "";
+          f.style.background = "#a9c4ee";
+          f.style.width = f.style.height = s + "px";
+        }
+        document.body.appendChild(f);
+      }
+
+      const b = document.body,
+        g = document.getElementById("gift");
+      let t;
+      g.onclick = () => {
+        b.classList.add("open");
+        clearTimeout(t);
+        t = setTimeout(() => {
+          b.classList.add("read");
+          document.getElementById("letter").focus({ preventScroll: true });
+        }, 750);
+      };
+      document.getElementById("close").onclick = () => {
+        b.classList.remove("open", "read");
+        g.focus();
+      };
+    </script>
+    <audio id="song" src="aurora.mp3" loop autoplay></audio>
+    <button id="music" aria-label="Play or pause the song">🔇</button>
+    <script>
+      const song = document.getElementById("song"),
+        music = document.getElementById("music");
+      let paused = false; // true once the reader turns the music off
+      const start = () => {
+        if (!paused) song.play().catch(() => {});
+      };
+      song.onplay = () => (music.textContent = "🔊");
+      song.onpause = () => (music.textContent = "🔇");
+      music.onclick = (e) => {
+        e.stopPropagation();
+        paused = !song.paused;
+        paused ? song.pause() : start();
+      };
+      start(); // plays on open if the browser allows it
+      document.addEventListener("click", start);
+      document.addEventListener("keydown", start);
+    </script>
+  </body>
+</html>

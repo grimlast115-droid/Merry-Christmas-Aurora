@@ -1,0 +1,252 @@
+/* Colors and page setup */
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+  --bg: #f5f9ff;
+  --snow: #4a1028;
+  --box: #c9184a;
+  --lid: #ff4d6d;
+  --gold: #ffc2d1;
+  --paper: #f6efe0;
+  --ink: #2a2118;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--snow);
+  font-family: Fraunces,Georgia,serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Heading and hint */
+h1 {
+  font-weight: 400;
+  font-size: clamp(2rem,8vw,3.4rem);
+  margin-bottom: 8px;
+  background: linear-gradient(90deg,#a4133c,#e0355f,#a4133c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+p.hint {
+  color: #a4133c;
+  font-style: italic;
+  margin-bottom: 90px;
+}
+
+/* Present */
+#gift {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  z-index: 2;
+  filter: drop-shadow(0 0 40px #ff3b5288);
+}
+
+#gift:focus-visible {
+  outline: 2px solid #a4133c;
+  outline-offset: 24px;
+}
+
+.base,.lid {
+  position: absolute;
+  display: block;
+  left: 0;
+  right: 0;
+}
+
+.base {
+  bottom: 0;
+  height: 150px;
+  background: radial-gradient(#fff5 5px,transparent 6px) 0 0/36px 36px var(--box);
+}
+
+.lid {
+  top: 20px;
+  height: 44px;
+  left: -12px;
+  right: -12px;
+  background: var(--lid);
+  transition: transform .7s cubic-bezier(.3,1.5,.5,1),opacity .7s;
+}
+
+.base::after,.lid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 30px;
+  margin-left: -15px;
+  background: var(--gold);
+}
+
+.bow {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 44px;
+  height: 30px;
+  border: 8px solid var(--gold);
+  border-radius: 50% 50% 8px 50%;
+  margin-left: -44px;
+}
+
+.bow+.bow {
+  margin-left: 0;
+  border-radius: 50% 50% 50% 8px;
+}
+
+#gift:hover .lid {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+body.open .lid {
+  transform: translate(90px,-110px) rotate(28deg);
+  opacity: 0;
+}
+
+/* Letter */
+#letter {
+  display: none;
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(135deg,#c9184a,#ff8fab,#ffc2d1,#ff4d6d) border-box;
+  border: 6px solid transparent;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-align: left;
+  max-width: 720px;
+  width: 100%;
+  padding: 36px 30px;
+  line-height: 1.7;
+  border-radius: 12px;
+  box-shadow: 0 0 70px #ff4d6d77;
+  animation: rise .8s ease both;
+}
+
+#letter h2 {
+  color: #c4162c;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+#letter p {
+  margin-bottom: 14px;
+  color: var(--box);
+}
+
+#letter .sign {
+  font-style: italic;
+  text-align: right;
+  margin: 0;
+}
+
+/* Buttons */
+#close {
+  margin-top: 24px;
+  background: none;
+  color: #a4133c;
+  border: 1px solid #a4133c;
+  padding: 10px 22px;
+  font: inherit;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 3;
+  display: none;
+}
+
+body.read #gift,body.read .hint,body.read h1 {
+  display: none;
+}
+
+body.read #letter {
+  display: block;
+}
+
+body.read #close {
+  display: block;
+}
+
+body.read {
+  justify-content: flex-start;
+  height: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(.85);
+  }
+}
+
+/* Falling hearts */
+.flake {
+  position: fixed;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--snow);
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(30px,105vh);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .flake {
+    display: none;
+  }
+  #letter {
+    animation: none;
+  }
+  .lid {
+    transition: none;
+  }
+}
+
+/* Footer */
+footer {
+  margin-top: 32px;
+  font-size: .85rem;
+  color: #6b1530;
+}
+
+/* Music button */
+#music {
+  position: fixed;
+  top: env(safe-area-inset-top,0px);
+  right: 0;
+  padding: 14px;
+  font-size: 1.6rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  z-index: 4;
+}
